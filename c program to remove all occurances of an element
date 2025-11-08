@@ -1,0 +1,34 @@
+#include <stdio.h>
+int remove Element(int arr[], int n, int key)
+{
+    int i;
+    int j = 0; 
+    for (i = 0; i < n; i++) {
+        if (arr[i] != key) {
+            arr[j] = arr[i];
+            j++; 
+        }
+    }
+
+    return j; 
+}
+int main() {
+    int arr[] = {10, 20, 30, 20, 40, 20, 50};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int key_to_remove = 20;
+    int i;
+
+    printf("Original array:\n");
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+ printf("\nElement to remove: %d\n", key_to_remove);
+    n = removeElement(arr, n, key_to_remove);
+    printf("\nArray after removing all occurrences of %d:\n", key_to_remove);
+    for (i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+
+    return 0;
+}
